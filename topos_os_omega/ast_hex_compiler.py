@@ -83,7 +83,7 @@ def generate_infinite_batch(start_idx, count, conn):
     return total_count
 
 def build_manifold_batch():
-    start_index = 40929
+    start_index = 41929
     batch_size = 1000
     print(f"[*] Compiling Post-32K Manifold Batch (Elements {start_index}-{start_index + batch_size - 1})...")
     
