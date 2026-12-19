@@ -50,6 +50,8 @@ fn main() {
         None,
     ))
     .expect("failed to create wgpu device");
+    let device_features = device.features();
+    let can_write_ts = device_features.contains(wgpu::Features::TIMESTAMP_QUERY_INSIDE_ENCODERS);
 
     let module = device.create_shader_module(wgpu::ShaderModuleDescriptor {
         label: Some("jepa_tc_sigreg_cov"),
@@ -159,7 +161,7 @@ fn main() {
         label: Some("jepa_dispatch"),
     });
     if let Some(qs) = query_set.as_ref() {
-        encoder.write_timestamp(qs, 0);
+        if can_write_ts { encoder.write_timestamp(qs, 0); }
     }
     {
         let mut cpass = encoder.begin_compute_pass(&wgpu::ComputePassDescriptor {
@@ -171,7 +173,7 @@ fn main() {
         cpass.dispatch_workgroups(n_slices, 1, 1);
     }
     if let Some(qs) = query_set.as_ref() {
-        encoder.write_timestamp(qs, 1);
+        if can_write_ts { encoder.write_timestamp(qs, 1); }
         encoder.resolve_query_set(qs, 0..2, ts_resolve_buf.as_ref().unwrap(), 0);
         encoder.copy_buffer_to_buffer(ts_resolve_buf.as_ref().unwrap(), 0, ts_read_buf.as_ref().unwrap(), 0, 16);
     }
