@@ -25,5 +25,12 @@
       "anchor_loss": "NTP_OR_MLM_REQUIRED",
       "bd4_lane": "NEITHER"
     }
-  ]
+  ],
+  "quarantine": {
+    "ING-JEPA-10": {
+      "bd4_lane": "BOTH",
+      "reason": "awaiting_official_artifacts",
+      "anchor_policy": "NTP_OR_MLM_REQUIRED"
+    }
+  }
 }
