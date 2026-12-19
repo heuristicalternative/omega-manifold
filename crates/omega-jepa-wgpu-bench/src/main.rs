@@ -40,12 +40,15 @@ fn main() {
         wgpu::Features::empty()
     };
 
-    let (device, queue) = pollster::block_on(adapter.request_device(&wgpu::DeviceDescriptor {
-        label: Some("omega-jepa-wgpu-bench"),
-        required_features,
-        required_limits: wgpu::Limits::default(),
-        memory_hints: wgpu::MemoryHints::Performance,
-    }, None)
+    let (device, queue) = pollster::block_on(adapter.request_device(
+        &wgpu::DeviceDescriptor {
+            label: Some("omega-jepa-wgpu-bench"),
+            required_features,
+            required_limits: wgpu::Limits::default(),
+            memory_hints: wgpu::MemoryHints::Performance,
+        },
+        None,
+    ))
     .expect("failed to create wgpu device");
 
     let module = device.create_shader_module(wgpu::ShaderModuleDescriptor {
