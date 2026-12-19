@@ -20,7 +20,7 @@ struct Params {
 fn main() {
     let shader_src = include_str!("../shaders/jepa_tc_sigreg_cov.wgsl");
     assert!(
-        shader_src.contains("lds_re: array<f32, 64 * 33>"),
+        shader_src.contains("lds_re: array<f32, 2112>"),
         "missing stride-33 LDS layout"
     );
 
