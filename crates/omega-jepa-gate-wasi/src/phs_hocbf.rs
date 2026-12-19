@@ -14,11 +14,9 @@ pub struct PhsHocbfConfig {
 
 impl Default for PhsHocbfConfig {
     fn default() -> Self {
-        Self {
-            temp_max_c: 85.0, temp_drift_max_kps: 0.35, nroei_res_min: 1.0,
-            hamiltonian_max: 100.0, action_abs_max: 1.0, slew_abs_max: 0.5,
-            kappa2_soft_max: 1.0e4, kappa2_hard_max: 1.0e6, deadline_ns: PHASE_SUBBIN_NS_MAX,
-        }
+        Self { temp_max_c: 85.0, temp_drift_max_kps: 0.35, nroei_res_min: 1.0, hamiltonian_max: 100.0,
+               action_abs_max: 1.0, slew_abs_max: 0.5, kappa2_soft_max: 1.0e4, kappa2_hard_max: 1.0e6,
+               deadline_ns: PHASE_SUBBIN_NS_MAX }
     }
 }
 
@@ -48,7 +46,6 @@ pub struct GateDecision {
     pub violated_row: Option<usize>, pub projected_action: Option<[f64; MAX_ACT]>,
 }
 
-#[inline]
 fn eval_row_lb(row: &BarrierRow, u: &[f64; MAX_ACT], act_dim: usize, input_rad: f64) -> f64 {
     let mut acc = row.b;
     for i in 0..act_dim { acc = acc.add(row.a[i].mul(Ball128::new(u[i], input_rad))); }
@@ -73,23 +70,18 @@ pub fn evaluate_action_gate(
     };
     if state.elapsed_ns > cfg.deadline_ns { return halt(GateReason::DeadlineExceeded, f64::NEG_INFINITY, None); }
     if state.prev_action_dup { return halt(GateReason::DuplicateActionCanary, f64::NEG_INFINITY, None); }
-    if state.act_dim == 0 || state.act_dim > MAX_ACT || barriers.len() > MAX_BARRIERS {
-        return halt(GateReason::InvalidActDim, f64::NEG_INFINITY, None);
-    }
+    if state.act_dim == 0 || state.act_dim > MAX_ACT || barriers.len() > MAX_BARRIERS { return halt(GateReason::InvalidActDim, f64::NEG_INFINITY, None); }
     if !state.input_rad.is_finite() || state.input_rad < 0.0 || !state.temp_c.is_finite()
-        || !state.temp_drift_kps.is_finite() || !state.nroei_res.is_finite() || !state.hamiltonian.is_finite()
-    { return halt(GateReason::NonFiniteState, f64::NEG_INFINITY, None); }
-
+        || !state.temp_drift_kps.is_finite() || !state.nroei_res.is_finite() || !state.hamiltonian.is_finite() {
+        return halt(GateReason::NonFiniteState, f64::NEG_INFINITY, None);
+    }
     let h_temp = Ball128::exact(cfg.temp_max_c).sub(state.temp_c).lo();
     let h_drift = Ball128::exact(cfg.temp_drift_max_kps).sub(state.temp_drift_kps).lo();
-    if h_temp < 0.0 || h_drift < 0.0 {
-        return halt(GateReason::ThermalEnvelopeBreach, h_temp.min(h_drift), None);
-    }
+    if h_temp < 0.0 || h_drift < 0.0 { return halt(GateReason::ThermalEnvelopeBreach, h_temp.min(h_drift), None); }
     let h_nroei = state.nroei_res.sub(Ball128::exact(cfg.nroei_res_min)).lo();
     if h_nroei < 0.0 { return halt(GateReason::NroeiBelowUnity, h_nroei, None); }
     let h_ham = Ball128::exact(cfg.hamiltonian_max).sub(state.hamiltonian).lo();
     if h_ham < 0.0 { return halt(GateReason::HamiltonianBreach, h_ham, None); }
-
     let mut soft_sadl_warn = false;
     match sadl_cert {
         None => return halt(GateReason::SadlMissingOrHardFail, f64::NEG_INFINITY, None),
@@ -100,7 +92,6 @@ pub fn evaluate_action_gate(
             if c.kappa2_hi > cfg.kappa2_soft_max { soft_sadl_warn = true; }
         }
     }
-
     let norm_ok = check_norm_and_slew(&state.u_direct, &state.u_prev, state.act_dim, cfg);
     let mut min_lb = h_temp.min(h_drift).min(h_nroei).min(h_ham);
     let mut worst_row: Option<usize> = None;
@@ -110,33 +101,24 @@ pub fn evaluate_action_gate(
         if lb < 0.0 && worst_row.is_none() { worst_row = Some(idx); }
     }
     if worst_row.is_none() && norm_ok && !soft_sadl_warn {
-        return GateDecision {
-            verdict: GateVerdict::AcceptDirect, reason: GateReason::AllBarriersPass,
-            min_margin_lb: min_lb, violated_row: None, projected_action: None,
-        };
+        return GateDecision { verdict: GateVerdict::AcceptDirect, reason: GateReason::AllBarriersPass, min_margin_lb: min_lb, violated_row: None, projected_action: None };
     }
-
     let mut projected: Option<[f64; MAX_ACT]> = None;
     if let Some(vidx) = worst_row {
         let row = &barriers[vidx];
-        let mut a_norm2 = 0.0_f64;
-        let mut a_dot_u = row.b.mid;
-        for i in 0..state.act_dim {
-            a_norm2 += row.a[i].mid * row.a[i].mid;
-            a_dot_u += row.a[i].mid * state.u_direct[i];
-        }
+        let (mut a_norm2, mut a_dot_u) = (0.0_f64, row.b.mid);
+        for i in 0..state.act_dim { a_norm2 += row.a[i].mid * row.a[i].mid; a_dot_u += row.a[i].mid * state.u_direct[i]; }
         if a_norm2 > 1e-18 && a_norm2.is_finite() {
             let deficit = -eval_row_lb(row, &state.u_direct, state.act_dim, state.input_rad);
             let alpha = deficit.max(-a_dot_u) / a_norm2;
             let mut u_cand = state.u_direct;
             for i in 0..state.act_dim { u_cand[i] += alpha * row.a[i].mid; }
-            let cand_norm_ok = check_norm_and_slew(&u_cand, &state.u_prev, state.act_dim, cfg);
-            let all_rows_ok = barriers.iter().all(|r| eval_row_lb(r, &u_cand, state.act_dim, state.input_rad) >= 0.0);
-            if cand_norm_ok && all_rows_ok { projected = Some(u_cand); }
+            if check_norm_and_slew(&u_cand, &state.u_prev, state.act_dim, cfg)
+                && barriers.iter().all(|r| eval_row_lb(r, &u_cand, state.act_dim, state.input_rad) >= 0.0) {
+                projected = Some(u_cand);
+            }
         }
     }
-    let reason = if worst_row.is_some() { GateReason::HocbfConstraintViolated }
-        else if !norm_ok { GateReason::ActionNormOrSlewExceeded }
-        else { GateReason::SadlSoftMargin };
+    let reason = if worst_row.is_some() { GateReason::HocbfConstraintViolated } else if !norm_ok { GateReason::ActionNormOrSlewExceeded } else { GateReason::SadlSoftMargin };
     GateDecision { verdict: GateVerdict::FallbackGuardedA, reason, min_margin_lb: min_lb, violated_row: worst_row, projected_action: projected }
 }

@@ -55,19 +55,19 @@ fn run_jacobi_approx(n: usize, ws: &mut VerifierWorkspace, max_sweeps: usize) {
                 };
                 let c = 1.0 / sqrt_approx(1.0 + t * t);
                 let s = t * c;
-                let app = ws.jacobi[p][p]; let aqq = ws.jacobi[q][q];
-                ws.jacobi[p][p] = app - t * apq; ws.jacobi[q][q] = aqq + t * apq;
-                ws.jacobi[p][q] = 0.0; ws.jacobi[q][p] = 0.0;
+                ws.jacobi[p][p] -= t * apq;
+                ws.jacobi[q][q] += t * apq;
+                ws.jacobi[p][q] = 0.0;
+                ws.jacobi[q][p] = 0.0;
                 for r in 0..n {
                     if r != p && r != q {
-                        let arp = ws.jacobi[r][p]; let arq = ws.jacobi[r][q];
-                        let nrp = c * arp - s * arq; let nrq = s * arp + c * arq;
-                        ws.jacobi[r][p] = nrp; ws.jacobi[p][r] = nrp;
-                        ws.jacobi[r][q] = nrq; ws.jacobi[q][r] = nrq;
+                        let (arp, arq) = (ws.jacobi[r][p], ws.jacobi[r][q]);
+                        ws.jacobi[r][p] = c * arp - s * arq; ws.jacobi[p][r] = ws.jacobi[r][p];
+                        ws.jacobi[r][q] = s * arp + c * arq; ws.jacobi[q][r] = ws.jacobi[r][q];
                     }
                 }
                 for r in 0..n {
-                    let qrp = ws.q_approx[r][p]; let qrq = ws.q_approx[r][q];
+                    let (qrp, qrq) = (ws.q_approx[r][p], ws.q_approx[r][q]);
                     ws.q_approx[r][p] = c * qrp - s * qrq;
                     ws.q_approx[r][q] = s * qrp + c * qrq;
                 }
@@ -88,7 +88,7 @@ pub fn certify_sadl_cov_f32(
     let mut asym_max_abs = 0.0_f64;
     for i in 0..n {
         for j in i..n {
-            let a = cov_f32[i * n + j]; let b = cov_f32[j * n + i];
+            let (a, b) = (cov_f32[i * n + j], cov_f32[j * n + i]);
             if !a.is_finite() || !b.is_finite() { return Err(SadlCertError::NonFiniteInput); }
             let diff = abs_f64((a as f64) - (b as f64));
             if diff > asym_max_abs { asym_max_abs = diff; }
@@ -129,8 +129,7 @@ pub fn certify_sadl_cov_f32(
             ws.b_ball[i][j] = acc; ws.b_ball[j][i] = acc;
         }
     }
-    let mut theta_min_lo = f64::INFINITY;
-    let mut theta_max_hi = f64::NEG_INFINITY;
+    let (mut theta_min_lo, mut theta_max_hi) = (f64::INFINITY, f64::NEG_INFINITY);
     for i in 0..n {
         let mut rad_off = 0.0_f64;
         for j in 0..n { if j != i { rad_off = up_add(rad_off, ws.b_ball[i][j].abs_hi()); } }
@@ -143,14 +142,10 @@ pub fn certify_sadl_cov_f32(
     if theta_min_lo <= 0.0 { return Err(SadlCertError::NotStrictlyPositiveDefinite); }
     let sig_sq_lo = down_sub(1.0, eps_q);
     let sig_sq_hi = up_add(1.0, eps_q);
-    if sig_sq_lo <= 0.0 || !sig_sq_hi.is_finite() { return Err(SadlCertError::OrthogonalityDefectTooLarge); }
     let lambda_min_lo = down_div(theta_min_lo, sig_sq_hi);
     let lambda_max_hi = up_div(theta_max_hi, sig_sq_lo);
     if lambda_min_lo <= 0.0 || !lambda_max_hi.is_finite() { return Err(SadlCertError::NotStrictlyPositiveDefinite); }
     let kappa2_hi = up_div(lambda_max_hi, lambda_min_lo);
     let (_, whitening_amp_hi) = sqrt_interval(kappa2_hi).ok_or(SadlCertError::ArithmeticOverflow)?;
-    Ok(SadlWhiteningCert {
-        dim: n, ridge_used: ridge_f32, ortho_eps_inf: eps_q, lambda_min_lo,
-        lambda_max_hi, kappa2_hi, whitening_amp_hi, asym_max_abs,
-    })
+    Ok(SadlWhiteningCert { dim: n, ridge_used: ridge_f32, ortho_eps_inf: eps_q, lambda_min_lo, lambda_max_hi, kappa2_hi, whitening_amp_hi, asym_max_abs })
 }

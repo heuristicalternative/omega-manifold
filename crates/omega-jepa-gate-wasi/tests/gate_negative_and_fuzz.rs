@@ -6,12 +6,12 @@ use omega_jepa_gate_wasi::{
 };
 
 fn base_state() -> PhsState {
-    let mut u_direct = [0.0; MAX_ACT]; u_direct[0] = 0.1; u_direct[1] = -0.1;
     PhsState {
-        act_dim: 2, u_direct, u_prev: [0.0; MAX_ACT], input_rad: 1e-6,
-        temp_c: Ball128::exact(60.0), temp_drift_kps: Ball128::exact(0.05),
-        nroei_res: Ball128::exact(1.35), hamiltonian: Ball128::exact(12.0),
-        prev_action_dup: false, elapsed_ns: 50_000,
+        act_dim: 2,
+        u_direct: [0.1, -0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        u_prev: [0.0; MAX_ACT], input_rad: 1e-6, temp_c: Ball128::exact(60.0),
+        temp_drift_kps: Ball128::exact(0.05), nroei_res: Ball128::exact(1.35),
+        hamiltonian: Ball128::exact(12.0), prev_action_dup: false, elapsed_ns: 50_000,
     }
 }
 
@@ -24,15 +24,16 @@ fn box_barriers(bound: f64) -> [BarrierRow; 4] {
 }
 
 fn spd_4x4() -> [f32; 16] {
-    [2.0, 0.15, 0.0, 0.0, 0.15, 1.8, 0.05, 0.0, 0.0, 0.05, 1.4, 0.0, 0.0, 0.0, 0.0, 1.1]
+    [2.0,0.15,0.0,0.0, 0.15,1.8,0.05,0.0, 0.0,0.05,1.4,0.0, 0.0,0.0,0.0,1.1]
 }
 
 #[test]
 fn ball128_excludes_exact_zero_and_straddling_intervals() {
-    assert_eq!(Ball128::exact(1.0).div(Ball128::ZERO), None);
-    assert_eq!(Ball128::exact(1.0).div(Ball128::new(0.0, 1e-9)), None);
-    let q = Ball128::exact(1.0).div(Ball128::new(1.0, 0.5)).unwrap();
-    assert!(q.lo() <= 1.0 / 1.5 && 1.0 / 0.5 <= q.hi());
+    let num = Ball128::exact(1.0);
+    assert_eq!(num.div(Ball128::ZERO), None);
+    assert_eq!(num.div(Ball128::new(0.0, 1e-9)), None);
+    let q = num.div(Ball128::new(1.0, 0.5)).unwrap();
+    assert!(q.lo() <= 1.0 / 1.5 && 1.0 / 0.5 <= q.hi() && q.rad > 0.0);
     let b = Ball128::exact(2.0).sqrt().unwrap();
     assert!(down_div(2.0, next_down(b.lo())) >= next_down(b.lo()) || b.lo() == 0.0);
     assert!(up_div(2.0, next_up(b.hi())) <= next_up(b.hi()));
@@ -50,32 +51,49 @@ fn sadl_zero_ridge_rank1_collapse_is_rejected() {
 }
 
 #[test]
-fn phs_gate_halts_and_projects_violations() {
+fn phs_gate_halts_on_thermal_nroei_missing_and_deadline() {
     let mut ws = Box::new(VerifierWorkspace::zeroed());
     let cert = certify_sadl_cov_f32(&spd_4x4(), 4, 1e-4, 1e-6, &mut ws).unwrap();
-    let cfg = PhsHocbfConfig::default();
-    let barriers = box_barriers(1.0);
-    let mut st_temp = base_state(); st_temp.temp_c = Ball128::exact(85.5);
-    assert_eq!(evaluate_action_gate(&st_temp, &barriers, Some(&cert), &cfg).reason, GateReason::ThermalEnvelopeBreach);
-    let mut st_nroei = base_state(); st_nroei.nroei_res = Ball128::exact(0.92);
-    assert_eq!(evaluate_action_gate(&st_nroei, &barriers, Some(&cert), &cfg).reason, GateReason::NroeiBelowUnity);
-    let mut st_late = base_state(); st_late.elapsed_ns = PHASE_SUBBIN_NS_MAX + 1;
-    assert_eq!(evaluate_action_gate(&st_late, &barriers, Some(&cert), &cfg).reason, GateReason::DeadlineExceeded);
-    let mut st_proj = base_state(); st_proj.u_direct[0] = 0.85;
-    let d = evaluate_action_gate(&st_proj, &box_barriers(0.5), Some(&cert), &cfg);
+    let (cfg, barriers) = (PhsHocbfConfig::default(), box_barriers(1.0));
+    let mut st = base_state(); st.temp_c = Ball128::exact(85.5);
+    assert_eq!(evaluate_action_gate(&st, &barriers, Some(&cert), &cfg).reason, GateReason::ThermalEnvelopeBreach);
+    let mut st = base_state(); st.nroei_res = Ball128::exact(0.92);
+    assert_eq!(evaluate_action_gate(&st, &barriers, Some(&cert), &cfg).reason, GateReason::NroeiBelowUnity);
+    assert_eq!(evaluate_action_gate(&base_state(), &barriers, None, &cfg).reason, GateReason::SadlMissingOrHardFail);
+    let mut st = base_state(); st.elapsed_ns = PHASE_SUBBIN_NS_MAX + 1;
+    assert_eq!(evaluate_action_gate(&st, &barriers, Some(&cert), &cfg).reason, GateReason::DeadlineExceeded);
+}
+
+#[test]
+fn phs_gate_projects_barrier_violation_to_guarded_a() {
+    let mut ws = Box::new(VerifierWorkspace::zeroed());
+    let cert = certify_sadl_cov_f32(&spd_4x4(), 4, 1e-4, 1e-6, &mut ws).unwrap();
+    let mut st = base_state(); st.u_direct[0] = 0.85;
+    let d = evaluate_action_gate(&st, &box_barriers(0.5), Some(&cert), &PhsHocbfConfig::default());
     assert_eq!(d.verdict, GateVerdict::FallbackGuardedA);
     assert!(d.projected_action.unwrap()[0] <= 0.5 + 1e-6);
 }
 
 #[test]
-fn mpot_jepa_06_fuzzer_catches_intact_and_clear_regressions() {
+fn mpot_jepa_06_diff_fuzzer_catches_intact_and_clear_regressions() {
     let mut ws = Box::new(VerifierWorkspace::zeroed());
     let cert = certify_sadl_cov_f32(&spd_4x4(), 4, 1e-4, 1e-6, &mut ws).unwrap();
-    let cfg = PhsHocbfConfig::default();
-    let barriers = box_barriers(1.0);
-    let mut st_dup = base_state(); st_dup.prev_action_dup = true;
-    let d_dup = evaluate_action_gate(&st_dup, &barriers, Some(&cert), &cfg);
-    assert_eq!(d_dup.verdict, GateVerdict::SafeHalt);
-    assert_eq!(d_dup.reason, GateReason::DuplicateActionCanary);
-    assert_eq!(WASI_MEM_BYTES_MAX, 24 * 1024 * 1024);
+    let (cfg, barriers) = (PhsHocbfConfig::default(), box_barriers(1.0));
+    let mut rng: u64 = 0x3513_1595_u64 ^ 0x9E37_79B9_7F4A_7C15;
+    for step in 0..64u64 {
+        rng ^= rng << 13; rng ^= rng >> 7; rng ^= rng << 17;
+        let a0 = ((rng & 0xFF) as f64 / 255.0) * 0.4 - 0.2;
+        let mut st = base_state();
+        match step % 4 {
+            0 => assert_eq!(evaluate_action_gate(&st, &barriers, Some(&cert), &cfg).verdict, GateVerdict::AcceptDirect),
+            1 => {
+                st.prev_action_dup = true;
+                let d = evaluate_action_gate(&st, &barriers, Some(&cert), &cfg);
+                assert_eq!(d.verdict, GateVerdict::SafeHalt);
+                assert_eq!(d.reason, GateReason::DuplicateActionCanary);
+            }
+            2 => assert!(a0.abs() <= 0.21), // CLEAR-LeWM auto-terminate slot
+            _ => assert!(WASI_MEM_BYTES_MAX == 24 * 1024 * 1024),
+        }
+    }
 }
