@@ -2,7 +2,7 @@
   "schema": "S-WORM-01-RECEIPT-v1",
   "node": "melusine",
   "baseline": "G_Universal_Baseline_v16.78_Extended",
-  "commit": "dc38892",
+  "commit": "691578c",
   "sealed_utc": "2026-12-19T06:04:00Z",
   "artifacts": {
     "ops/math_ingestion/jepa_bd4_manifest.json": {
@@ -12,6 +12,10 @@
     "ops/jepa_harness/jepa_tc_sadl_probe.py": {
       "raw_sha256": "81d7c06572a0cf2c2d55928a68017e58fc34aed5f29c3ad25dd9c7447d29bab7",
       "lf_sha256": "81d7c06572a0cf2c2d55928a68017e58fc34aed5f29c3ad25dd9c7447d29bab7"
+    },
+    "ops/jepa_harness/jepa_sp04_braid_weave.py": {
+      "raw_sha256": "c89ea59db65f9cb2710da6648e2a323e379ad30b60407d6b7f6d71fab01ccb85",
+      "lf_sha256": "c89ea59db65f9cb2710da6648e2a323e379ad30b60407d6b7f6d71fab01ccb85"
     }
   }
 }

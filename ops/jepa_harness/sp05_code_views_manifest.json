@@ -1,0 +1,29 @@
+{
+  "schema": "SP-JEPA-05-VIEWS-v1",
+  "views": [
+    {
+      "view_id": "wasi_gate",
+      "ast_hex": "0x0M3G::3513::1550::TASK",
+      "path": "crates/omega-jepa-gate-wasi/src/phs_hocbf.rs",
+      "sha256_16": "a940f34ee86ed9f1",
+      "anchor_loss": "NTP_OR_MLM_REQUIRED",
+      "bd4_lane": "NEITHER"
+    },
+    {
+      "view_id": "sadl_cert",
+      "ast_hex": "0x0M3G::3513::1552::MTASK",
+      "path": "crates/omega-jepa-gate-wasi/src/sadl_whitening.rs",
+      "sha256_16": "e1163dfcdc35aab4",
+      "anchor_loss": "NTP_OR_MLM_REQUIRED",
+      "bd4_lane": "NEITHER"
+    },
+    {
+      "view_id": "braid_weave",
+      "ast_hex": "0x0M3G::3513::1562::SP",
+      "path": "ops/jepa_harness/jepa_sp04_braid_weave.py",
+      "sha256_16": "c89ea59db65f9cb2",
+      "anchor_loss": "NTP_OR_MLM_REQUIRED",
+      "bd4_lane": "NEITHER"
+    }
+  ]
+}

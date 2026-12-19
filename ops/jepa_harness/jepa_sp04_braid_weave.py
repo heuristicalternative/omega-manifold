@@ -47,3 +47,13 @@ if __name__ == "__main__":
         "weave": weave_sadl_wigner_gate(15.7373, 2.5888, 0.53, 1.05),
     }
     print(json.dumps(sample, indent=2))
+
+def cc09_replan_guard(max_koopman_rho: float, hatano_sasa_excess: float, max_excess: float = 0.0) -> dict:
+    rho_ok = (0.0 <= max_koopman_rho < 1.0)
+    diss_ok = (hatano_sasa_excess <= max_excess)
+    ok = rho_ok and diss_ok
+    return {
+        "bd4_lane": "TRUE" if ok else "NEITHER",
+        "replan_required": not ok,
+        "checks": {"koopman_rho_lt_1": rho_ok, "hatano_sasa_bounded": diss_ok},
+    }
