@@ -1,0 +1,17 @@
+groups:
+  - name: omega_jepa_sp06_gates
+    rules:
+      - alert: OmegaJepaWgslLatencyHigh
+        expr: omega_jepa_wgsl_p95_ns > 500000
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Mesa RADV WGSL p95 latency exceeded 500,000 ns"
+      - alert: OmegaJepaWasiMemoryHigh
+        expr: omega_jepa_wasi_peak_bytes > 25165824
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "WASI guest memory exceeded 24 MiB"

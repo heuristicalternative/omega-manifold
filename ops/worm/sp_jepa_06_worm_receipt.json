@@ -1,0 +1,17 @@
+{
+  "schema": "S-WORM-01-RECEIPT-v1",
+  "node": "melusine",
+  "baseline": "G_Universal_Baseline_v16.78_Extended",
+  "commit": "dc38892",
+  "sealed_utc": "2026-12-19T06:04:00Z",
+  "artifacts": {
+    "ops/math_ingestion/jepa_bd4_manifest.json": {
+      "raw_sha256": "202bcde96ea14a9e8d014f3de1c07dda663afb37feedb097b15698d0c18f0aeb",
+      "lf_sha256": "202bcde96ea14a9e8d014f3de1c07dda663afb37feedb097b15698d0c18f0aeb"
+    },
+    "ops/jepa_harness/jepa_tc_sadl_probe.py": {
+      "raw_sha256": "81d7c06572a0cf2c2d55928a68017e58fc34aed5f29c3ad25dd9c7447d29bab7",
+      "lf_sha256": "81d7c06572a0cf2c2d55928a68017e58fc34aed5f29c3ad25dd9c7447d29bab7"
+    }
+  }
+}
