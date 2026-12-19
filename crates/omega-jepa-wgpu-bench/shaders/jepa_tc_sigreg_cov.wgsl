@@ -17,8 +17,8 @@ struct Params {
 @group(0) @binding(2) var<storage, read> slices: array<f32>;
 @group(0) @binding(3) var<storage, read_write> out_ep: array<f32>;
 
-var<workgroup> lds_re: array<f32, 64 * 33>;
-var<workgroup> lds_im: array<f32, 64 * 33>;
+var<workgroup> lds_re: array<f32, 2112>;
+var<workgroup> lds_im: array<f32, 2112>;
 
 @compute @workgroup_size(64, 1, 1)
 fn main(
