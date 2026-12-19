@@ -1,0 +1,36 @@
+{
+  "schema": "SP-JEPA-01-BD4-v1",
+  "baseline": "G_Universal_Baseline_v16.78_Extended",
+  "updated_utc": "2026-12-19T04:31:00Z",
+  "commit_ref": "6ccb44f",
+  "entries": [
+    {
+      "id": "jepa-tc-sadl-probe",
+      "claim": "Temporal-centering residual suppresses persistent shift Epps-Pulley error",
+      "bd4_state": "TRUE",
+      "provenance": "local_run:melusine:ops/jepa_harness/jepa_tc_sadl_probe.py",
+      "evidence": "tc_ep_iso=9.410784 tc_ep_shift=9.410784 raw_ep_shift=227.824371"
+    },
+    {
+      "id": "omega-jepa-gate-wasi",
+      "claim": "Ball128 SADL whitening and PHS-HOCBF gate passes host release tests",
+      "bd4_state": "TRUE",
+      "provenance": "local_run:melusine:crates/omega-jepa-gate-wasi",
+      "evidence": "4/4 tests passed; gate_cli AcceptDirect; ws_bytes=81920"
+    },
+    {
+      "id": "junhan-sun-2026-12-13-post",
+      "claim": "Unbacked social post claim pending reproducible code/preprint",
+      "bd4_state": "BOTH",
+      "provenance": "external:x_post:2026-12-13",
+      "evidence": "quarantined pending GAP-JEPA-07 release watch"
+    },
+    {
+      "id": "vl-jepa-2-1-training",
+      "claim": "Heavy multimodal JEPA training on local cluster",
+      "bd4_state": "NEITHER",
+      "provenance": "deferred:SUGG-JEPA-01",
+      "evidence": "not executed on melusine CPU"
+    }
+  ]
+}
