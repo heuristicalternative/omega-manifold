@@ -8,3 +8,6 @@ omega_telemetry.log
 /cluster_sim/pandora_node/
 *.db
 *.log
+__pycache__/
+*.py[cod]
+.pytest_cache/

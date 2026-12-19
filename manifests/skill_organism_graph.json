@@ -1,0 +1,237 @@
+{
+  "schema": "omega.skill_organism_graph.v1",
+  "ast_hex": "0x0M3G::3513::1650::TASK_ORG_GRAPH",
+  "hex_6d": [
+    2,
+    0,
+    -2,
+    1,
+    0,
+    -1
+  ],
+  "baseline_policy": "READ_ONLY_0444",
+  "bd4_state": "NEITHER_TIER1_STAGED",
+  "governance_policy": {
+    "profile_a_constrained_gemini": {
+      "max_l1_pillars": 20,
+      "max_l1_desc_words": 75
+    }
+  },
+  "l1_pillars": [
+    {
+      "name": "omega-self-cartography-ledger",
+      "desc_words_phase1": 47,
+      "ip_status": "CURRENT",
+      "audit_flags": [
+        "SKILL_MD_LAGS_V62"
+      ]
+    },
+    {
+      "name": "omega-bd4-math-quarantine-coord-mapper",
+      "desc_words_phase1": 72,
+      "ip_status": "CURRENT",
+      "audit_flags": [
+        "BATCH_A_PENDING"
+      ]
+    },
+    {
+      "name": "omega-lean4-bgk-epistemic-auditor",
+      "desc_words_phase1": 99,
+      "ip_status": "CLEAN",
+      "audit_flags": [
+        "OVER_75W"
+      ]
+    },
+    {
+      "name": "omega-scaffolding-meta-harness",
+      "desc_words_phase1": 43,
+      "ip_status": "CLEAN",
+      "audit_flags": []
+    },
+    {
+      "name": "omega-autonomous-sympoietic-meta-skill",
+      "desc_words_phase1": 73,
+      "ip_status": "LEGACY",
+      "audit_flags": [
+        "MISSING_SHARD_DIACHRONIC",
+        "GAP_SKILL_SCAN_03"
+      ]
+    },
+    {
+      "name": "omega-manifest-registry-hex-sync",
+      "desc_words_phase1": 52,
+      "ip_status": "LEGACY",
+      "audit_flags": [
+        "V40_LAGS_V62"
+      ]
+    },
+    {
+      "name": "heterarchical-backlog-orchestrator",
+      "desc_words_phase1": 50,
+      "ip_status": "LEGACY",
+      "audit_flags": [
+        "HW_DEF_13A_OVERLAP"
+      ]
+    },
+    {
+      "name": "omega-opennars-cram-stigmergy",
+      "desc_words_phase1": 53,
+      "ip_status": "CLEAN",
+      "audit_flags": []
+    },
+    {
+      "name": "omega-plgmp-protocol-bridge",
+      "desc_words_phase1": 73,
+      "ip_status": "LEGACY",
+      "audit_flags": []
+    },
+    {
+      "name": "omega-wgpu-radv-dmabuf-pipeline",
+      "desc_words_phase1": 46,
+      "ip_status": "LEGACY",
+      "audit_flags": []
+    },
+    {
+      "name": "omega-manifest-coord-archiver",
+      "desc_words_phase1": 38,
+      "ip_status": "LEGACY",
+      "audit_flags": [
+        "V41_LAGS_V62"
+      ]
+    },
+    {
+      "name": "omega-cech-h3-zk-lattice-prover",
+      "desc_words_phase1": 50,
+      "ip_status": "CLEAN",
+      "audit_flags": []
+    },
+    {
+      "name": "omega-manifold-coordination-grammar",
+      "desc_words_phase1": 47,
+      "ip_status": "CLEAN",
+      "audit_flags": []
+    },
+    {
+      "name": "omega-manifold-hub-v17",
+      "desc_words_phase1": 49,
+      "ip_status": "CLEAN",
+      "audit_flags": [
+        "DUPLICATE_MH14_SHARD"
+      ]
+    },
+    {
+      "name": "omega-sprint-worm-release-sealer",
+      "desc_words_phase1": 48,
+      "ip_status": "LEGACY",
+      "audit_flags": []
+    },
+    {
+      "name": "s-worm-01-observability-sealer",
+      "desc_words_phase1": 59,
+      "ip_status": "LEGACY",
+      "audit_flags": [
+        "MISSING_SHARD_CROSS_NODE"
+      ]
+    },
+    {
+      "name": "omega-riemannian-balltree-mesh",
+      "desc_words_phase1": 45,
+      "ip_status": "LEGACY",
+      "audit_flags": [
+        "DANGLING_DISABLED_REF"
+      ]
+    },
+    {
+      "name": "omega-wasi-symplectic-phase-gate",
+      "desc_words_phase1": 63,
+      "ip_status": "CLEAN",
+      "audit_flags": []
+    },
+    {
+      "name": "omega-deadband-phs-sieve",
+      "desc_words_phase1": 87,
+      "ip_status": "CLEAN",
+      "audit_flags": [
+        "OVER_75W"
+      ]
+    },
+    {
+      "name": "omega-postdeploy-obs-restic-audit",
+      "desc_words_phase1": 81,
+      "ip_status": "LEGACY",
+      "audit_flags": [
+        "OVER_75W"
+      ]
+    }
+  ],
+  "l3_dormant_consolidated": [
+    {
+      "name": "omega-manifold-triage-sandbox-bridge",
+      "parent": "omega-autonomous-sympoietic-meta-skill",
+      "live_bundle_verified": false
+    },
+    {
+      "name": "omega-riemannian-ast-hex-engine",
+      "parent": "omega-cech-h3-zk-lattice-prover",
+      "live_bundle_verified": true
+    },
+    {
+      "name": "omega-s19-cross-node-meta-skill",
+      "parent": "s-worm-01-observability-sealer",
+      "live_bundle_verified": false
+    },
+    {
+      "name": "toposos-e8-248d-master-worm",
+      "parent": "s-worm-01-observability-sealer",
+      "live_bundle_verified": false
+    },
+    {
+      "name": "omega-cogentic-mh19-bd4-pd-clearing",
+      "parent": "omega-bd4-math-quarantine-coord-mapper",
+      "live_bundle_verified": true
+    },
+    {
+      "name": "mh17-mesh-runner-worm",
+      "parent": "omega-sprint-worm-release-sealer",
+      "live_bundle_verified": true
+    }
+  ],
+  "organisms": [
+    {
+      "id": "ORG-EPIST-01",
+      "members": [
+        "omega-bd4-math-quarantine-coord-mapper",
+        "omega-lean4-bgk-epistemic-auditor",
+        "omega-cech-h3-zk-lattice-prover",
+        "omega-opennars-cram-stigmergy",
+        "s-worm-01-observability-sealer"
+      ]
+    },
+    {
+      "id": "ORG-GOV-02",
+      "members": [
+        "omega-self-cartography-ledger",
+        "heterarchical-backlog-orchestrator",
+        "omega-scaffolding-meta-harness",
+        "omega-manifest-coord-archiver",
+        "omega-manifest-registry-hex-sync",
+        "omega-plgmp-protocol-bridge",
+        "omega-manifold-hub-v17",
+        "omega-manifold-coordination-grammar",
+        "omega-autonomous-sympoietic-meta-skill",
+        "omega-sprint-worm-release-sealer"
+      ]
+    },
+    {
+      "id": "ORG-EDGE-03",
+      "members": [
+        "omega-wgpu-radv-dmabuf-pipeline",
+        "omega-wasi-symplectic-phase-gate",
+        "omega-riemannian-balltree-mesh",
+        "omega-deadband-phs-sieve",
+        "omega-postdeploy-obs-restic-audit"
+      ]
+    }
+  ],
+  "coactivation_log": []
+}

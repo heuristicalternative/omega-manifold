@@ -1,0 +1,69 @@
+{
+  "schema": "omega.collision_alias_map.v1",
+  "ast_hex": "0x0M3G::3513::1651::TASK_ALIAS_JSON",
+  "hex_6d": [
+    1,
+    -1,
+    2,
+    -2,
+    1,
+    -1
+  ],
+  "baseline_policy": "READ_ONLY_0444",
+  "bd4_state": "NEITHER_TIER1_STAGED",
+  "branch_namespace_rule": "0x0M3G::<STEP>:<BRANCH>::<SEQ>::<TAG>",
+  "aliases": [
+    {
+      "collision_id": "GAP-COLL-01",
+      "raw_span": "0x0M3G::3512::1300..1405",
+      "entries": [
+        {
+          "canonical_alias": "0x0M3G::3512:ASM::1300..1490",
+          "label": "CHK-LLM-ASM-197..204 / SGJS / BRAID",
+          "registry": "V45..V62"
+        },
+        {
+          "canonical_alias": "0x0M3G::3512:WIT::1300..1405",
+          "label": "CHK-WIT-197..207",
+          "registry": "V45..V48"
+        }
+      ]
+    },
+    {
+      "collision_id": "GAP-COLL-02",
+      "raw_span": "0x0M3G::3496::0713..0782 & HW-DEF-06/07/13",
+      "entries": [
+        {
+          "canonical_alias": "0x0M3G::3496:OBS::0713..0782",
+          "label": "CHK-OBS-161"
+        },
+        {
+          "canonical_alias": "0x0M3G::3496:AIMQ::0713..0973",
+          "label": "CHK-AIMQ-161..176"
+        },
+        {
+          "canonical_alias": "HW-DEF-AIMQ157-REPLAY",
+          "label": "disambiguated from SPC4/ABCV HW-DEF-06"
+        },
+        {
+          "canonical_alias": "HW-DEF-14-BIOS-USB",
+          "label": "canonical melusine UEFI USB check"
+        }
+      ]
+    },
+    {
+      "collision_id": "GAP-COLD-01",
+      "raw_span": "OBS-0..4 in v18.00+",
+      "entries": [
+        {
+          "canonical_alias": "OBS-SEC35-0..4",
+          "label": "Section 3.5"
+        },
+        {
+          "canonical_alias": "OBS-TABLED-0..4",
+          "label": "Table D"
+        }
+      ]
+    }
+  ]
+}

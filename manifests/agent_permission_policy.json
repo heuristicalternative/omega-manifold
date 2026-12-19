@@ -1,0 +1,34 @@
+{
+  "schema": "omega.agent_permission_policy.v1",
+  "ast_hex": "0x0M3G::3513::1652::MTASK_RING_POL",
+  "hex_6d": [
+    2,
+    1,
+    -1,
+    -2,
+    0,
+    0
+  ],
+  "baseline_policy": "READ_ONLY_0444",
+  "rings": {
+    "R0_AUDIT": {
+      "self_authorized_in_session": true
+    },
+    "R1_STAGING": {
+      "self_authorized_in_session": true,
+      "forbidden": [
+        "mutate_0444_baseline",
+        "delete_siblings",
+        "outbound_unscrubbed_pii"
+      ]
+    },
+    "R2_REVERSIBLE": {
+      "requires_explicit_user_confirmation": true,
+      "requires_rollback_token": true
+    },
+    "R3_PRIVILEGED": {
+      "human_in_the_loop_only": true,
+      "autonomous_ai_forbidden": true
+    }
+  }
+}
