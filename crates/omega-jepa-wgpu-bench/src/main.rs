@@ -45,7 +45,7 @@ fn main() {
         required_features,
         required_limits: wgpu::Limits::default(),
         memory_hints: wgpu::MemoryHints::Performance,
-    }))
+    }, None)
     .expect("failed to create wgpu device");
 
     let module = device.create_shader_module(wgpu::ShaderModuleDescriptor {
