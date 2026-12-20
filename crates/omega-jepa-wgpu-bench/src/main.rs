@@ -35,7 +35,7 @@ fn main() {
     let info = adapter.get_info();
     let supports_ts = adapter.features().contains(wgpu::Features::TIMESTAMP_QUERY);
     let required_features = if supports_ts {
-        wgpu::Features::TIMESTAMP_QUERY | (adapter.features() & wgpu::Features::TIMESTAMP_QUERY_INSIDE_ENCODERS)
+        wgpu::Features::TIMESTAMP_QUERY
     } else {
         wgpu::Features::empty()
     };
@@ -50,8 +50,6 @@ fn main() {
         None,
     ))
     .expect("failed to create wgpu device");
-    let device_features = device.features();
-    let can_write_ts = device_features.contains(wgpu::Features::TIMESTAMP_QUERY_INSIDE_ENCODERS);
 
     let module = device.create_shader_module(wgpu::ShaderModuleDescriptor {
         label: Some("jepa_tc_sigreg_cov"),
@@ -130,7 +128,8 @@ fn main() {
         ],
     });
 
-    let query_set = if supports_ts {
+    let device_has_ts = device.features().contains(wgpu::Features::TIMESTAMP_QUERY);
+    let query_set = if device_has_ts {
         Some(device.create_query_set(&wgpu::QuerySetDescriptor {
             label: Some("ts_queries"),
             ty: wgpu::QueryType::Timestamp,
@@ -160,24 +159,27 @@ fn main() {
     let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor {
         label: Some("jepa_dispatch"),
     });
-    if let Some(qs) = query_set.as_ref() {
-        if can_write_ts { encoder.write_timestamp(qs, 0); }
-    }
     {
+        let timestamp_writes = query_set.as_ref().map(|qs| wgpu::ComputePassTimestampWrites {
+            query_set: qs,
+            beginning_of_pass_write_index: Some(0),
+            end_of_pass_write_index: Some(1),
+        });
         let mut cpass = encoder.begin_compute_pass(&wgpu::ComputePassDescriptor {
             label: Some("jepa_pass"),
-            timestamp_writes: None,
+            timestamp_writes,
         });
         cpass.set_pipeline(&pipeline);
         cpass.set_bind_group(0, &bind_group, &[]);
         cpass.dispatch_workgroups(n_slices, 1, 1);
     }
-    if can_write_ts {
-        if let Some(qs) = query_set.as_ref() {
-            encoder.write_timestamp(qs, 1);
-            encoder.resolve_query_set(qs, 0..2, ts_resolve_buf.as_ref().unwrap(), 0);
-            encoder.copy_buffer_to_buffer(ts_resolve_buf.as_ref().unwrap(), 0, ts_read_buf.as_ref().unwrap(), 0, 16);
-        }
+    if let (Some(qs), Some(res), Some(read)) = (
+        query_set.as_ref(),
+        ts_resolve_buf.as_ref(),
+        ts_read_buf.as_ref(),
+    ) {
+        encoder.resolve_query_set(qs, 0..2, res, 0);
+        encoder.copy_buffer_to_buffer(res, 0, read, 0, 16);
     }
     encoder.copy_buffer_to_buffer(&out_buf, 0, &readback_buf, 0, out_len as u64);
     queue.submit(Some(encoder.finish()));
@@ -209,7 +211,7 @@ fn main() {
                 *bytemuck::from_bytes(&data)
             };
             trb.unmap();
-            if can_write_ts && ticks[1] > ticks[0] {
+            if ticks[1] >= ticks[0] {
                 let period = queue.get_timestamp_period() as f64;
                 gpu_ns = Some(((ticks[1] - ticks[0]) as f64 * period) as u128);
             }
@@ -219,7 +221,7 @@ fn main() {
     let effective_ns = gpu_ns.unwrap_or(host_elapsed_ns);
     let slack_ns = TROPICAL_P95_CAP_NS as i128 - effective_ns as i128;
     println!(
-        "adapter={} supports_ts={} can_write_ts={} gpu_ns={:?} host_ns={} tropical_slack_ns={} out_ep={:?}",
-        info.name, supports_ts, can_write_ts, gpu_ns, host_elapsed_ns, slack_ns, out_vals
+        "adapter={} gpu_ns={:?} host_ns={} tropical_slack_ns={} out_ep={:?}",
+        info.name, gpu_ns, host_elapsed_ns, slack_ns, out_vals
     );
 }
