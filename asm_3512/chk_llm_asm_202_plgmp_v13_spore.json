@@ -1,0 +1,73 @@
+{
+  "schema": "PL-GMP-v1.3-MorphogeneticSporeCapsule",
+  "nostr_nip78": {
+    "kind": 30078,
+    "d_tag": "omega:chk-llm-asm-202:cluster-closure",
+    "nonce_seq": 202001
+  },
+  "radicle_cob": {
+    "repo_urn": "rad:z3gqcJUoA1n9HaHKufZs5FCSGazv5",
+    "branch": "spores/chk-llm-asm-202"
+  },
+  "plgmp_header": {
+    "ast_hex": "0x0M3G::3512::1416::SPORE_202_V13",
+    "manifold_coord": "[Omega:Layer-S3:PLGMP:Final-Spore-202]",
+    "hex_6d": [
+      2,
+      -1,
+      0,
+      1,
+      -1,
+      -1
+    ],
+    "e8_residual": 0.411,
+    "e8_ceiling": 0.70710678,
+    "cohomology_bounds": {
+      "H1": 1e-06,
+      "H2": 1e-06,
+      "H3": 1e-06,
+      "H4": 1e-06
+    },
+    "baseline_policy": "READ_ONLY_0444"
+  },
+  "germination_guard": {
+    "min_germination_aec": 0.75,
+    "min_germination_ram_mib": 1024,
+    "target_nodes": [
+      "melusine:192.0.2.10",
+      "pandora:192.0.2.20",
+      "cassandra:192.0.2.30"
+    ],
+    "deferred_queue": "HW-DEF-14",
+    "bd4_gate": {
+      "initial_lane": "NEITHER",
+      "proofreading": "HOPFIELD_NINIO_2STAGE"
+    }
+  },
+  "nars_epistemic_seed": {
+    "narsese": "<(*, {melusine, pandora, cassandra}, asm_llm_os) --> ready_for_tier2_closure>.",
+    "punct": ".",
+    "truth": {
+      "f": 0.96,
+      "c": 0.45
+    },
+    "stamp_evidential_base": [
+      "stamp_202_0x0M3G_3512_1416"
+    ]
+  },
+  "return_receipt_schema": {
+    "required_fields": [
+      "node",
+      "ast_hex",
+      "hex_6d",
+      "bd4_verdict",
+      "receipt_sha256",
+      "baseline_sha256"
+    ],
+    "signature_order": [
+      "ed25519",
+      "ml-dsa-65"
+    ],
+    "worm_mode": "0444"
+  }
+}
