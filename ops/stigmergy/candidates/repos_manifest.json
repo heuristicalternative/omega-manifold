@@ -1,0 +1,33 @@
+{
+  "host": "Melusine",
+  "construction_layer": {
+    "repos": [
+      {
+        "path": "/home/dante/Documents/2026.10.18 Thinkpad E485",
+        "branch": "master",
+        "commit": "d81c2596b5288f51c2a6821b1d0f357d8bba599b",
+        "remotes": {}
+      },
+      {
+        "path": "/home/dante/Documents/OmegaManifold_Local",
+        "branch": "omega/promo/aimq3496-asm3512-20261221",
+        "commit": "239bd447a5da51ce5066ae610d03de4aa4c89f77",
+        "remotes": {
+          "origin": [
+            "https://github.com/heuristicalternative/omega-manifold.git"
+          ],
+          "rad": [
+            "rad://z4JPchmgtAWczydMEeXrBXiwqwpi9",
+            "rad://z4JPchmgtAWczydMEeXrBXiwqwpi9/z6MkmHj4rscZriS3wfPmt19CMkNCis1eaJYk8s6GJAQUD3QT"
+          ]
+        }
+      }
+    ]
+  },
+  "personal_state_layer": {
+    "worm_ro_0444": "/var/lib/omega/worm",
+    "systemd_user": "~/.config/systemd/user",
+    "sqlite_vault_backup": "vault/omega_manifold.db",
+    "ollama_tags_cmd": "ollama list"
+  }
+}
