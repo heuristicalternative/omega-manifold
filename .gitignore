@@ -11,3 +11,4 @@ omega_telemetry.log
 __pycache__/
 *.py[cod]
 .pytest_cache/
+*.pyc
