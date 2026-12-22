@@ -32,7 +32,9 @@ if ! git -C "$REPO" diff --cached --quiet; then
   if [ "$DRY_RUN" != "--dry-run" ]; then
     LINES=$(wc -l < "$LEDGER")
     git -C "$REPO" commit -m "chore(stigmergy): gated handoff sync (${LINES} lines)"
-    git -C "$REPO" push origin "$BRANCH"
+    # SHEAF_RIEMANN_HOOK
+[ -x ops/stigmergy/gates/sheaf_riemann_gate.sh ] && ops/stigmergy/gates/sheaf_riemann_gate.sh
+git -C "$REPO" push origin "$BRANCH"
     git -C "$REPO" push rad "$BRANCH"
   fi
 fi
