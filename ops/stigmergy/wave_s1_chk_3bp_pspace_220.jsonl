@@ -120,3 +120,4 @@
 {"checkpoint_id":"CHK-3BP-PSPACE-220","wave":"S2_V71_CANDIDATE","timestamp_utc":"2026-12-23T11:25:56Z","event":"dream_consolidation_ok","mode":"dream_idle","temp_c":24,"detail":"jsonl_valid_lines=119","baseline_mutation":false}
 {"checkpoint_id":"CHK-3BP-PSPACE-220","wave":"S2_V71_CANDIDATE","timestamp_utc":"2026-12-23T11:41:00Z","event":"dream_consolidation_ok","mode":"dream_idle","temp_c":23,"detail":"jsonl_valid_lines=120","baseline_mutation":false}
 {"checkpoint_id":"CHK-3BP-PSPACE-220","wave":"S2_V71_CANDIDATE","timestamp_utc":"2026-12-23T11:56:03Z","event":"dream_consolidation_ok","mode":"dream_idle","temp_c":25,"detail":"jsonl_valid_lines=121","baseline_mutation":false}
+{"checkpoint_id":"CHK-3BP-PSPACE-220","wave":"S2_V71_CANDIDATE","timestamp_utc":"2026-12-23T12:11:06Z","event":"dream_consolidation_ok","mode":"dream_idle","temp_c":25,"detail":"jsonl_valid_lines=122","baseline_mutation":false}
