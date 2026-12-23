@@ -1,0 +1,20 @@
+--- /home/dante/Documents/OmegaManifold_Local/ops/stigmergy/omega_worker_tick.sh	2026-12-22 16:18:59.644858165 +0100
++++ /tmp/tmp.gX7RnVVKna	2026-12-22 17:58:49.984982451 +0100
+@@ -92,7 +92,7 @@
+   # Escalate to OpenCode only if the deterministic command failed
+   if [[ "$RC" -ne 0 ]]; then
+     TAIL_OUT="$(tail -n 40 "$RUN_LOG" 2>/dev/null || true)"
+-    nice -n 15 ionice -c 3 "$OPENCODE_TASK" "Diagnose this failed deterministic command (rc=$RC, name=$CMD_NAME) in 3 concise bullets:\n\n$TAIL_OUT" "escalate_${CMD_NAME}" ollama/qwen2.5-coder:7b-16k 75 || true
++    nice -n 15 ionice -c 3 "$OPENCODE_TASK" "Diagnose this failed deterministic command (rc=$RC, name=$CMD_NAME) in 3 concise bullets:\n\n$TAIL_OUT" "escalate_${CMD_NAME}" ollama/qwen2.5-coder:7b-16k "${OPENCODE_TIMEOUT_S:-75}" || true
+   fi
+   exit 0
+ fi
+@@ -103,7 +103,7 @@
+   TASK_NAME="$(basename "$NEXT_TASK" .task)"
+   TASK_PROMPT="$(cat "$NEXT_TASK")"
+   mv "$NEXT_TASK" "$DONE_DIR/${TS//[:]/-}_${TASK_NAME}.task"
+-  nice -n 15 ionice -c 3 "$OPENCODE_TASK" "$TASK_PROMPT" "queue_${TASK_NAME}" ollama/qwen2.5-coder:7b-16k 75 || true
++  nice -n 15 ionice -c 3 "$OPENCODE_TASK" "$TASK_PROMPT" "queue_${TASK_NAME}" ollama/qwen2.5-coder:7b-16k "${OPENCODE_TIMEOUT_S:-75}" || true
+   exit 0
+ fi
+ 

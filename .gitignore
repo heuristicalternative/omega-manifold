@@ -11,3 +11,7 @@ omega_telemetry.log
 __pycache__/
 *.py[cod]
 .pytest_cache/
+*.pyc
+ops/stigmergy/queue/
+ops/stigmergy/queue_done/
+ops/stigmergy/backlog_state.json

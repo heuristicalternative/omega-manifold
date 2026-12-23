@@ -1,0 +1,28 @@
+groups:
+  - name: omega_3bp_pspace_v71
+    rules:
+      - alert: Omega3bpTrainingProhibitionBreach
+        expr: omega_3bp:training_guard_violation_total{lane="raw_corpus_training"} > 0
+        for: 0m
+        labels: {severity: critical, track: CHK-3BP-PSPACE-220}
+        annotations: {summary: "Raw-corpus AI-training breach on opt-out source", description: "Node {{ $labels.node }} routed an opt-out source into raw_corpus_training."}
+      - alert: Omega3bpPoleCrossDetected
+        expr: omega_3bp:ab_pole_cross_detected > 0
+        for: 0m
+        labels: {severity: critical, track: CHK-3BP-PSPACE-220}
+        annotations: {summary: "3BP pole guard crossed", description: "Node {{ $labels.node }} crossed |x| < 1/4."}
+      - alert: Omega3bpNegProbeFailed
+        expr: omega_3bp:sl2_negprobe_pass < 1
+        for: 0m
+        labels: {severity: critical, track: CHK-3BP-PSPACE-220}
+        annotations: {summary: "Negative probe failed", description: "Node {{ $labels.node }} verifier did not reject corrupted input."}
+      - alert: Omega3bpBothQuarantineElevated
+        expr: omega_3bp:bd4_count{lane="BOTH"} > 0
+        for: 5m
+        labels: {severity: warning, track: CHK-3BP-PSPACE-220}
+        annotations: {summary: "BD4 BOTH active", description: "Node {{ $labels.node }} has {{ $value }} BOTH items."}
+      - alert: Omega3bpAuditStale
+        expr: (time() - omega_3bp:last_audit_timestamp_seconds) > 2700
+        for: 5m
+        labels: {severity: warning, track: CHK-3BP-PSPACE-220}
+        annotations: {summary: "Audit stale (>2700s)", description: "Node {{ $labels.node }} metrics stale."}

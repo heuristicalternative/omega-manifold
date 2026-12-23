@@ -1,0 +1,9 @@
+route:
+  routes:
+    - matchers: ['alertname =~ "(OmegaAimq|OmegaAbNs|OmegaFpl|Omega3bp).*"']
+      group_by: ['alertname', 'node']
+      receiver: omega-matrix-webhook
+inhibit_rules:
+  - source_matchers: ['severity = "critical"', 'alertname =~ "(OmegaAimq|Omega3bp).*"']
+    target_matchers: ['severity = "warning"', 'alertname =~ "(OmegaAimq|Omega3bp).*"']
+    equal: ['node']

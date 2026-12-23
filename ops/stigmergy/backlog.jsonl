@@ -1,0 +1,3 @@
+{"id":"010_worm_ro_check","kind":"cmd","priority":1,"body":"test -r /var/lib/omega/worm && ls -ld /var/lib/omega/worm && echo WORM_RO_OK"}
+{"id":"011_ledger_audit","kind":"cmd","priority":2,"body":"python3 -c 'import json; lines=[json.loads(l) for l in open(\"ops/stigmergy/wave_s1_chk_3bp_pspace_220.jsonl\",encoding=\"utf-8\") if l.strip()]; print(f\"LEDGER_OK count={len(lines)}\")'"}
+{"id":"012_summarise_stigmergy_state","kind":"task","priority":3,"body":"In at most 3 short bullets, summarize the current state of ops/stigmergy (0-token .cmd lane, v3 router, 15m timer) without modifying any files."}
