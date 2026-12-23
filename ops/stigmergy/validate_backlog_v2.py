@@ -21,3 +21,4 @@ for idx, r in enumerate(rows, 1):
 if errors:
     print("SCHEMA_V2_FAIL", *errors, sep="\n"); sys.exit(1)
 print(f"SCHEMA_V2_OK rows={len(rows)}")
+# ag-scope-check
