@@ -9,8 +9,7 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
-            - name: Set up Python and pytest
+      - name: Set up Python and pytest
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -18,7 +17,7 @@ jobs:
         run: |
           set -euo pipefail
           command -v pytest >/dev/null 2>&1 || python3 -m pip install --break-system-packages -q pytest
-    - name: Run Wave S1 guards and verify clean tree
+      - name: Run Wave S1 guards and verify clean tree
         run: |
           set -euo pipefail
           make verify-wave-s1-guards-and-tree OMEGA_REPO_ROOT="${OMEGA_REPO_ROOT:-${GITHUB_WORKSPACE:-.}}"
