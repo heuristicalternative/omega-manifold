@@ -23,4 +23,4 @@ jobs:
           make verify-wave-s1-guards-and-tree OMEGA_REPO_ROOT="${OMEGA_REPO_ROOT:-${GITHUB_WORKSPACE:-.}}"
       - name: Validate v2 stigmergy backlogs
         run: |
-          for f in ops/stigmergy/*_v2.jsonl ops/stigmergy/backlog_seed_*.jsonl; do [ -f "$f" ] && python3 ops/stigmergy/validate_backlog_v2.py "$f"; done
+          shopt -s nullglob; files=(ops/stigmergy/*_v2.jsonl ops/stigmergy/backlog_seed_*.jsonl); echo "v2_files=${#files[@]}"; for f in "${files[@]}"; do echo "checking $f"; python3 ops/stigmergy/validate_backlog_v2.py "$f"; done
