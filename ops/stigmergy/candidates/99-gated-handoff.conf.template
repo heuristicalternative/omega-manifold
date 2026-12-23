@@ -1,0 +1,2 @@
+[Service]
+ExecStartPost=-/home/dante/Documents/OmegaManifold_Local/ops/stigmergy/candidates/gated_handoff_runner.sh

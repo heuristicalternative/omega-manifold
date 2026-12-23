@@ -1,0 +1,3 @@
+{"checkpoint":"CHK-3BP-PSPACE-220","registry_alias":"V71_CANDIDATE","baseline_policy":"READ_ONLY_0444","skill":"omega-manifest-registry-hex-sync","status":"blocked","reason":"ZIP_NOT_CLEAN","gap_audit_03":"not_applicable"}
+{"checkpoint":"CHK-3BP-PSPACE-220","registry_alias":"V71_CANDIDATE","baseline_policy":"READ_ONLY_0444","skill":"s-worm-01-observability-sealer","status":"blocked","reason":"multi_file_workspace_guard","gap_audit_03":"references/cross_node_e8_worm_parity.md missing; not fabricated"}
+{"checkpoint":"CHK-3BP-PSPACE-220","registry_alias":"V71_CANDIDATE","baseline_policy":"READ_ONLY_0444","skill":"omega-wasi-symplectic-phase-gate","status":"blocked","reason":"multi_file_workspace_guard","gap_audit_03":"not_applicable"}

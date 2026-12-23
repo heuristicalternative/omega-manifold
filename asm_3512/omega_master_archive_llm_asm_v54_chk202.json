@@ -1,0 +1,104 @@
+{
+  "__meta": {
+    "ast_hex": "0x0M3G::3512::1418::CHK_LLM_ASM_202",
+    "manifold_coord": "[Omega:Layer-S3:Archive:Final-Bundle-V54-202]",
+    "hex_6d": [
+      3,
+      -1,
+      -2,
+      1,
+      -1,
+      0
+    ],
+    "e8_packing_ceiling": 0.70710678,
+    "cohomology_bounds": {
+      "H1": 1e-05,
+      "H2": 1e-05,
+      "H3": 1e-05,
+      "H4": 1e-05
+    },
+    "baseline_policy": "READ_ONLY_0444",
+    "archived_date": "2026-12-15",
+    "registry_version": "V54"
+  },
+  "checkpoints": [
+    {
+      "id": "CHK-LLM-ASM-197",
+      "ast_hex_range": [
+        "0x0M3G::3512::1300",
+        "0x0M3G::3512::1392"
+      ]
+    },
+    {
+      "id": "CHK-LLM-ASM-198",
+      "ast_hex_range": [
+        "0x0M3G::3512::1393",
+        "0x0M3G::3512::1398"
+      ]
+    },
+    {
+      "id": "CHK-LLM-ASM-199",
+      "ast_hex_range": [
+        "0x0M3G::3512::1399",
+        "0x0M3G::3512::1404"
+      ]
+    },
+    {
+      "id": "CHK-LLM-ASM-200",
+      "ast_hex_range": [
+        "0x0M3G::3512::1405",
+        "0x0M3G::3512::1410"
+      ]
+    },
+    {
+      "id": "CHK-LLM-ASM-201",
+      "ast_hex_range": [
+        "0x0M3G::3512::1411",
+        "0x0M3G::3512::1413"
+      ]
+    },
+    {
+      "id": "CHK-LLM-ASM-202",
+      "ast_hex_range": [
+        "0x0M3G::3512::1414",
+        "0x0M3G::3512::1418"
+      ]
+    }
+  ],
+  "mesh_nodes": {
+    "melusine": {
+      "ip": "192.0.2.10",
+      "queue": "HW-DEF-14",
+      "bd4_status": "NEITHER"
+    },
+    "pandora": {
+      "ip": "192.0.2.20",
+      "promo_script": "scripts/run_pandora_tier2_promotion_197.sh",
+      "bd4_status": "NEITHER"
+    },
+    "cassandra": {
+      "ip": "192.0.2.30",
+      "mount_guard": "WSL2/DrvFs findmnt parity",
+      "bd4_status": "NEITHER"
+    },
+    "stateless_pxe": {
+      "profile": "POT-ASM-06",
+      "isa": [
+        "avx2-fma-f16c",
+        "sse2-fallback"
+      ],
+      "bd4_status": "NEITHER"
+    }
+  },
+  "invariants": {
+    "baseline": "READ_ONLY_0444",
+    "worm": "0444 + chattr +i (Linux) / findmnt parity (WSL2)",
+    "signature_order": [
+      "ed25519",
+      "ml-dsa-65"
+    ],
+    "exergy_gate": "INVAR-THERM-EXERGY-01 (PHS-HOCBF T_max=85C, NROEI_res >= 1.0, Daisy <= 1.90 W)",
+    "prometheus_cardinality_cap": 18,
+    "alertmanager_inhibition": "equal: ['node']"
+  }
+}
