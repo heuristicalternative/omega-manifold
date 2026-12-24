@@ -36,10 +36,14 @@ def main() -> int:
 
     items = []
     if BACKLOG.exists():
-        for line in BACKLOG.read_text(encoding="utf-8").splitlines():
+        for idx, line in enumerate(BACKLOG.read_text(encoding="utf-8").splitlines(), 1):
             line = line.strip()
             if line:
-                items.append(json.loads(line))
+                try:
+                    items.append(json.loads(line))
+                except json.JSONDecodeError:
+                    print(json.dumps({"event": "malformed_backlog_line", "line": idx}), file=sys.stderr)
+                    continue
     items.sort(key=lambda x: (int(x.get("priority", 99)), str(x["id"])))
 
     added = 0
