@@ -38,6 +38,7 @@ pub mod profunctor_optic;
 pub mod qdrant_adapter;
 pub mod radicle_sync;
 pub mod cluster_sim;
+pub mod memento_cache;
 
 pub use vfs::Plan9Vfs;
 

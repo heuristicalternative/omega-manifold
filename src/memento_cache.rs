@@ -83,6 +83,16 @@ impl MementoCache {
     pub fn retrieve(&self, fingerprint: &str) -> Option<Vec<u8>> {
         self.entries.get(fingerprint).cloned()
     }
+
+    /// Read-only inspection helper returning JSON metadata about the cache.
+    /// Useful for CLI tools and debugging; does not mutate state.
+    pub fn inspect(&self) -> String {
+        serde_json::json!({
+            "max_tokens": self.max_tokens,
+            "entry_count": self.entries.len(),
+        })
+        .to_string()
+    }
 }
 
 #[cfg(test)]
@@ -133,5 +143,23 @@ mod tests {
     fn test_empty_input_errors() {
         let cache = MementoCache::new(4);
         assert!(cache.compress_context(&[], 4).is_err());
+    }
+
+    #[test]
+    fn test_inspect_readonly() {
+        // Verify inspect() is a &self method (read-only, no mutation).
+        let mut cache = MementoCache::new(8);
+        let before_len = cache.entries.len();
+        let info = cache.inspect();
+        // JSON should contain max_tokens and entry_count.
+        assert!(info.contains("max_tokens"));
+        assert!(info.contains("entry_count"));
+        // State must be unchanged after inspect.
+        assert_eq!(cache.entries.len(), before_len);
+        // Verify retrieve still works after inspect (pure read-only).
+        let raw: Vec<f32> = (0..10).map(|i| i as f32).collect();
+        let fp = cache.cache(&raw, 8).unwrap();
+        let retrieved = cache.retrieve(&fp);
+        assert!(retrieved.is_some());
     }
 }
