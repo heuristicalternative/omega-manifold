@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "ast_hex": "0x0M3G::3513::1686::CI-FIX",
+  "l1_pillars": [
+    {
+      "name": "omega-manifest-registry-hex-sync",
+      "description": "Synchronize CI and guard registries, emit delta-first diffs, and verify read-only WORM parity."
+    },
+    {
+      "name": "omega-self-cartography-ledger",
+      "description": "Maintain AST-Hex and zero-sum 6D HEX coordinates, sprint seal chains, and deferred hardware queues."
+    }
+  ],
+  "coordinates": [
+    { "id": "CRD-01", "ast_hex": "0x0M3G::3513::1681::MK-CLEAN", "module": "Makefile", "hex_6d": [2, -1, -1, 1, -1, 0] },
+    { "id": "CRD-02", "ast_hex": "0x0M3G::3513::1682::PY-CLEAN", "module": "scripts/clean_receipt.py", "hex_6d": [2, 1, -1, -1, -1, 0] },
+    { "id": "CRD-03", "ast_hex": "0x0M3G::3513::1683::REG-GATE", "module": "scripts/validate_skill_registry.py", "hex_6d": [1, -1, 1, -1, 1, -1] },
+    { "id": "CRD-04", "ast_hex": "0x0M3G::3513::1684::WORM-CHK", "module": "scripts/omega_compile_verify.py", "hex_6d": [-1, 1, 1, -1, -1, 1] },
+    { "id": "CRD-05", "ast_hex": "0x0M3G::3513::1685::PYTEST", "module": "tests/test_receipt_clean_guards.py", "hex_6d": [-2, 1, 1, -1, 1, 0] },
+    { "id": "CRD-06", "ast_hex": "0x0M3G::3513::1686::CI-FIX", "module": "config/skill_registry.json", "hex_6d": [0, 1, -1, 1, -1, 0] },
+    { "id": "CRD-07", "ast_hex": "0x0M3G::3513::1687::CI-GHA", "module": ".github/workflows/receipt-clean-and-registry-gates.yml", "hex_6d": [1, 0, -1, 1, 0, -1] }
+  ],
+  "occ_lease": {
+    "capsule_version": "CommitCapsule v1",
+    "writer": "ci-fixture",
+    "bd4_state": "READ_ONLY_0444"
+  }
+}

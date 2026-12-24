@@ -1,0 +1,63 @@
+name: Receipt Clean & Registry Gates
+
+on:
+  pull_request:
+    paths:
+      - "Makefile"
+      - "config/skill_registry.json"
+      - "scripts/clean_receipt.py"
+      - "scripts/validate_skill_registry.py"
+      - "scripts/omega_compile_verify.py"
+      - "tests/test_receipt_clean_guards.py"
+      - ".github/workflows/receipt-clean-and-registry-gates.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guards-and-registry:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Assert occ_lease.bd4_state in config/skill_registry.json
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          reg = json.loads(Path("config/skill_registry.json").read_text(encoding="utf-8"))
+          state = (reg.get("occ_lease") or {}).get("bd4_state")
+          assert state == "READ_ONLY_0444", f"Expected occ_lease.bd4_state=READ_ONLY_0444, got {state!r}"
+          print(f"OK: occ_lease.bd4_state={state}")
+          PY
+
+      - name: Run consolidated receipt clean guards pytest suite (if present)
+        run: |
+          if [ -f "tests/test_receipt_clean_guards.py" ]; then
+            pytest -v tests/test_receipt_clean_guards.py
+          else
+            echo "SKIP: tests/test_receipt_clean_guards.py not present"
+          fi
+
+      - name: Validate skill & meta-skill registry invariants
+        run: |
+          ARGS=("config/skill_registry.json")
+          if [ -f "manifests/skill_organism_graph.json" ]; then
+            ARGS+=("--organism-graph" "manifests/skill_organism_graph.json")
+          fi
+          python3 scripts/validate_skill_registry.py "${ARGS[@]}"
+
+      - name: Run staged compile & WORM parity check
+        run: |
+          STAGE_DIR="$(mktemp -d)"
+          python3 scripts/omega_compile_verify.py --repo-root "$PWD" --stage-dir "$STAGE_DIR"
+          sha256sum -c "$STAGE_DIR/omega_compile_verify_receipt.json.sha256"
+          rm -rf "$STAGE_DIR"
