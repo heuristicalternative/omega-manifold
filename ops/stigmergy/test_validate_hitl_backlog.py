@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 
 
 class TestValidateHitlBacklog(unittest.TestCase):
@@ -18,11 +19,9 @@ class TestValidateHitlBacklog(unittest.TestCase):
             path = os.path.join(tmpdir, "hitl_backlog.jsonl")
             with open(path, "w", encoding="utf-8") as f:
                 f.write("\n".join(lines) + "\n")
-            validator = os.path.join(
-                "/home/dante/Documents/OmegaManifold_Worktrees/oc-validator", "ops", "stigmergy", "validate_hitl_backlog.py"
-            )
+            validator = Path(__file__).resolve().parent / "validate_hitl_backlog.py"
             return subprocess.run(
-                [sys.executable, validator, "hitl_backlog.jsonl"],
+                [sys.executable, str(validator), "hitl_backlog.jsonl"],
                 cwd=tmpdir,
                 capture_output=True,
                 text=True,

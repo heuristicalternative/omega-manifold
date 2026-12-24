@@ -7,10 +7,11 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 
 
-# Absolute path to the appender script (this worktree)
-_APPEND_SCRIPT = "/home/dante/Documents/OmegaManifold_Worktrees/oc-hitl-appender/ops/stigmergy/append_hitl_receipt.py"
+# Path to the appender script (this worktree), resolved relative to this test file
+_APPEND_SCRIPT = Path(__file__).resolve().parent / "append_hitl_receipt.py"
 
 
 class TestAppendHitlReceipt(unittest.TestCase):
