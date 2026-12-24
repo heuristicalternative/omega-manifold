@@ -64,6 +64,7 @@ def main() -> int:
 
     if added == 0:
         print("BACKLOG_EXHAUSTED")
+        print(json.dumps({"event": "backlog_exhausted", "exit_code": 0}))
     return 0
 
 if __name__ == "__main__":
