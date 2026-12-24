@@ -1,2 +1,3 @@
 {"id":"HITL-001","ts":"2026-12-24T09:54:00Z","hitl_actor":"dante-gabryell","head":"22d60359b2092a43963568e55efd19b48f829c5b","status":"open","regime":"homeorhetic_worktree","coord_ref":"oc/memento-adapter","evidence_ref":"ops/stigmergy/test_omega_backlog_feeder.py"}
 {"id":"HITL-002","ts":"2026-12-24T10:02:29Z","hitl_actor":"opencode","head":"58c2c6b2a59864326f6f611e69d9a5e09b398fce","status":"drafted","coord_ref":"oc/next","evidence_ref":"ops/stigmergy/hitl_backlog_inspection.py"}
+{"id": "HITL-003", "ts": "2026-12-24T23:35:01Z", "hitl_actor": "dante-gabryell", "head": "5a3351235594d5057a0c8f46bdd77fe70a742845", "status": "closed", "coord_ref": "main", "evidence_ref": ".github/workflows/receipt-clean-and-registry-gates.yml"}
